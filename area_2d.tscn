@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://26r16lsi6r6e"]
+
+[ext_resource type="Script" uid="uid://b6iq0nbxe1f4v" path="res://area_2d.gd" id="1_dl81w"]
+[ext_resource type="Texture2D" uid="uid://cygikhssd6apr" path="res://SpearFishing Assets Pack (1)/SpearFishing Assets Pack/Sprites/Coin Big - 16x16.png" id="1_gf172"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dl81w"]
+size = Vector2(59, 38.5)
+
+[node name="Area2D" type="Area2D" unique_id=1397885090 groups=["PlayerGroup"]]
+script = ExtResource("1_dl81w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=951121985]
+position = Vector2(-38, 16)
+scale = Vector2(0.40625003, 2.9999998)
+texture = ExtResource("1_gf172")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1895854343]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=126683328 groups=["PlayerGroup"]]
+position = Vector2(-36, 13.75)
+shape = SubResource("RectangleShape2D_dl81w")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
